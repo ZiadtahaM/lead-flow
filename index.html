@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lead-flow</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>lead-flow</h1>
+<p class="desc">Human-controlled review gates and a seven-agent Claude Code workflow for teams b</p>
+<div class="forknote">This is a fork of <a href="https://github.com/fernando-delrio/lead-flow">fernando-delrio/lead-flow</a>, kept for reference and contributions. It is not an original project.</div>
+<article><h1>lead-flow</h1>
+<p><a href="README.md">English</a> · <a href="README.es.md">Español</a></p>
+<p><strong>AI provides the speed. The workflow gets it to the client.</strong></p>
+<p><code class="notranslate">lead-flow</code> (working name) is a workflow for teams that build software with AI, designed for<br>
+startups and consultancies that deliver software to clients. A person—the lead engineer—always<br>
+makes the decisions. People review where risk exists; everything else is checked without slowing<br>
+the team down.</p>
+<blockquote>
+<p><strong>Status:</strong> <code class="notranslate">lead-flow</code> is under construction (phase 1) and cannot be used yet. The<br>
+<code class="notranslate">equipo-solo</code> kit for Claude Code is available today. See<br>
+<a href="#what-exists-today-and-what-does-not">What exists today and what does not</a>.</p>
+</blockquote>
+<h2>Start here</h2>
+<ul>
+<li><strong>I want to try what already works:</strong> install the <a href="#try-the-equipo-solo-kit-today"><code class="notranslate">equipo-solo</code> kit</a>.</li>
+<li><strong>I want to contribute:</strong> read <a href="CONTRIBUTING.md"><code class="notranslate">CONTRIBUTING.md</code></a> and browse the<br>
+<a href="https://github.com/fernando-delrio/lead-flow/issues">open issues</a>.</li>
+<li><strong>I want to try <code class="notranslate">lead-flow</code> with my team:</strong> open a<br>
+<a href="https://github.com/fernando-delrio/lead-flow/issues/new?template=pilot.yml">pilot request</a>.</li>
+</ul>
+<p><strong>Make your first contribution:</strong> choose a<br>
+<a href="https://github.com/fernando-delrio/lead-flow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22"><code class="notranslate">good first issue</code></a>,<br>
+<a href="https://github.com/fernando-delrio/lead-flow/issues/new?template=bug.yml">report a bug</a>, or<br>
+<a href="https://github.com/fernando-delrio/lead-flow/issues/new?template=proposal.yml">propose an improvement</a>.</p>
+<p><strong>Where we collaborate.</strong> GitHub is the project's canonical home: issues and pull requests belong<br>
+there. The GitLab repository is a mirror that gives the work more visibility; changes must not be<br>
+merged independently in both places.</p>
+<h2>The story, in one minute</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/01-personajes.svg"><img src="assets/historia/01-personajes.svg" alt="The people involved: the lead, who decides how the team works; the developer and their AI, who build; the reviewer, who gives approval; and the client, who pays and receives the work." style="max-width: 100%;"></a></p>
+<p>A consultancy must deliver an online shop to a client.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/02-el-encargo.svg"><img src="assets/historia/02-el-encargo.svg" alt="Scene 1, the request: the client asks for the online shop by Friday." style="max-width: 100%;"></a></p>
+<p>The deadline is Friday. With AI, there should be plenty of time.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/03-la-ia-va-muy-rapido.svg"><img src="assets/historia/03-la-ia-va-muy-rapido.svg" alt="Scene 2, AI moves very fast: pieces of the shop—cart, payment, login, and shipping—pour out from the developer and their AI. By Monday there are already 120." style="max-width: 100%;"></a></p>
+<p>By Monday, AI has already built 120 pieces of the shop. AI builds much faster than the team can<br>
+review.<br><br>
+<em>For the technical team: an agent can open dozens of pull requests in one working day.</em></p>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/04-todo-se-para-en-una-persona.svg"><img src="assets/historia/04-todo-se-para-en-una-persona.svg" alt="Scene 3, everything stops at one person: pieces pile up in front of the reviewer, who cannot review 120 one by one. By Thursday, 87 are still waiting." style="max-width: 100%;"></a></p>
+<p>The days pass and the reviewer cannot keep up. The speed gained from AI is lost here.<br><br>
+<em>Data point: in a GitLab-commissioned survey, 85% of respondents agreed that the bottleneck is no<br>
+longer writing code, but reviewing and validating it.</em></p>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/05-llega-tarde-y-con-un-fallo.svg"><img src="assets/historia/05-llega-tarde-y-con-un-fallo.svg" alt="Scene 4, late and faulty: the payment piece gets through with a defect, the shop is delivered the following Monday, and the client asks what AI did in their shop." style="max-width: 100%;"></a></p>
+<p>To finish, the team reviews only part of the work. Delivery slips to the following Monday, payment<br>
+fails, and nobody can show the client what was done.<br><br>
+<em>Data point: in Veracode tests involving more than 100 models, generated code contained OWASP Top<br>
+10 security flaws in 45% of cases. In Qodo's survey, only 45% of engineering leaders could trace<br>
+which code changes came from AI.</em></p>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/06-la-misma-semana-con-el-flujo.svg"><img src="assets/historia/06-la-misma-semana-con-el-flujo.svg" alt="The same week with the workflow: on Monday, the lead decides the rules. Pieces pass one by one through an automated filter; the faulty payment piece stops and drops into the filter box, while the cart, login, and shipping continue. The reviewer checks only the 14 important pieces and delivery happens on Friday." style="max-width: 100%;"></a></p>
+<p>The same week, with the workflow. The filter stops the payment defect before it reaches anyone. The<br>
+reviewer only checks what matters. Delivery happens on Friday.<br><br>
+<em>For the technical team: mandatory CI gates, risk-based human review, and lead approval for changes<br>
+to the workflow.</em></p>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/07-si-el-cliente-pide-pruebas.svg"><img src="assets/historia/07-si-el-cliente-pide-pruebas.svg" alt="If the client asks for evidence, they receive a report for the payment piece: who requested it, who built it and with which model, the automated filter result, the defect corrected before delivery, who reviewed it, who approved it, and the change fingerprint." style="max-width: 100%;"></a></p>
+<p>If the client asks for evidence, they receive a report for each piece: who requested it, who built<br>
+it and with which AI model (as declared by the team), what the automated filter checked, which<br>
+defect was fixed before delivery, who reviewed it, and who approved it.</p>
+<p><strong>The same week, in a table</strong></p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>Without the workflow</th>
+<th>With the workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td>The following Monday</td>
+<td>Friday</td>
+</tr>
+<tr>
+<td>Manually reviewed</td>
+<td>120 pieces, partially</td>
+<td>14 important pieces, thoroughly</td>
+</tr>
+<tr>
+<td>Payment defect</td>
+<td>Found by the client</td>
+<td>Stopped before delivery</td>
+</tr>
+<tr>
+<td>What did AI do?</td>
+<td>Nobody knows</td>
+<td>One report per piece</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p><a target="_blank" rel="noopener noreferrer" href="assets/historia/08-frase-final.svg"><img src="assets/historia/08-frase-final.svg" alt="AI provides the speed. The workflow gets it to the client." style="max-width: 100%;"></a></p>
+<p><em>Illustrative example. The shop, dates, and figures in the story (120 pieces, 87 waiting, 14<br>
+important) are invented to explain the idea; they are not measured data. The story describes the<br>
+design of <code class="notranslate">lead-flow</code>, which is still under construction. The real data appears in the next<br>
+section. The scenes are generated with <code class="notranslate">node assets/historia/fuente/generar.mjs</code>.</em></p>
+<h2>The problem, with data</h2>
+<p>AI writes code very quickly, but that speed is lost in two places before the work reaches the<br>
+client:</p>
+<ol>
+<li><strong>The review bottleneck.</strong> Everything ends up with one person who cannot keep up. Work either<br>
+stops there, or receives only partial review and defects slip through.</li>
+<li><strong>The lack of evidence for the client.</strong> When they ask, “What did AI do in my project?”, nobody<br>
+can show them.</li>
+</ol>
+<p>What the studies report:</p>
+<ul>
+<li><strong>97% of respondents already use AI coding assistants, while only 30% have comprehensive<br>
+governance for that adoption.</strong> Survey of 831 professionals at companies with at least 500<br>
+employees, conducted in March 2026. Vendor-sponsored research.<br>
+(<a href="https://news.blackduck.com/2026-06-09-AI-Coding-Hits-97-Enterprise-Adoption-New-Black-Duck-Study-Shows-Governance-Is-the-ROI-Multiplier" rel="nofollow">Black Duck, 2026</a>)</li>
+<li><strong>85% of respondents agree that the bottleneck is no longer writing code, but reviewing and<br>
+validating it.</strong> The Harris Poll survey of 1,528 developers and technology buyers across six<br>
+countries. Vendor-sponsored research.<br>
+(<a href="https://about.gitlab.com/press/releases/2026-06-23-gitlab-research-reveals-organizations-are-generating-ai-code-faster-than-they-can-control-it/" rel="nofollow">GitLab, 2026</a>)</li>
+<li><strong>In Veracode's tests, generated code contained security flaws in 45% of cases.</strong> Analysis of 80<br>
+coding tasks across more than 100 models, looking for OWASP Top 10 vulnerabilities (the reference<br>
+list of common web security failures). It measures those tests, not all AI-generated code.<br>
+Vendor research.<br>
+(<a href="https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/" rel="nofollow">Veracode, 2025</a>)</li>
+<li><strong>Fewer than half of engineering leaders (45%) can trace which code changes came from AI.</strong><br>
+Survey of 500 US developers and 300 engineering leaders. Vendor research.<br>
+(<a href="https://www.qodo.ai/state-of-ai-code-quality-report/" rel="nofollow">Qodo, 2026</a>)</li>
+<li><strong>AI amplifies what already exists in an organisation: without strong controls, more changes<br>
+create more instability.</strong> DORA research report from Google Cloud, based on almost 5,000<br>
+professionals.<br>
+(<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" rel="nofollow">DORA 2025, Google Cloud</a>)</li>
+</ul>
+<p>Surveys report what their respondents say, not independently measured facts, and several<br>
+publishers sell related tools. Each figure, exactly what it measures, and its source are recorded<br>
+in <a href="doc/investigacion.md"><code class="notranslate">doc/investigacion.md</code></a>.</p>
+<h2>How it will work</h2>
+<p>This is the design of <code class="notranslate">lead-flow</code>. None of it works yet: the “Phase” column shows when each piece<br>
+is planned.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>What it will do</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The lead decides through an interview</strong></td>
+<td><ul><li>A terminal tool will ask about technology, security, dependencies, branches, and review.</li><li>It will present options with their advantages, disadvantages, and official documentation, <strong>without recommending one</strong>.</li><li>Every decision will be written to the repository with its rationale, date, and decision maker.</li></ul></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Automated gates block merging</strong> (with GitHub Team or public repositories; otherwise they warn)</td>
+<td>Every pull request will run tests, secret scanning (keys or passwords accidentally left in code), static security analysis, and dependency review. A failing gate prevents merging, and only the lead can change workflow rules.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Risk-based approval</strong></td>
+<td><ul><li>Low: merges automatically and appears in the stand-up report, where anyone can request a review.</li><li>Medium: approved by a teammate who is not the author.</li><li>High (authentication, payments, migrations, personal data, and anything the lead adds): QA or the person delegated by the lead.</li></ul></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Exceptions decided by the lead</strong></td>
+<td>If a developer needs something not covered by the rules, such as a new library, they will request it in an issue. Blocking requests appear at the top of the report; non-blocking requests wait for the next ceremony. The lead decides, may grant temporary permission until that ceremony, and the decision is recorded.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Internal report per ticket</strong></td>
+<td>Built from evidence—the result of every gate, who reviewed, and who approved—not from what an agent claims about itself. This is what the client sees if they request evidence.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Daily report</strong></td>
+<td>Every morning it shows what merged without human review. In phase 2 it also shows blocked work: vetoed pull requests, pending exceptions, reviews waiting too long, and the lead's response time, so the lead does not become the next bottleneck.</td>
+<td>1 and 2</td>
+</tr>
+<tr>
+<td><strong>Sample-based quality control</strong></td>
+<td>A person randomly reviews some of the work that merged automatically, like quality control in a factory.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Client summary</strong></td>
+<td>A business-language draft prepared by the system, reviewed and sent by the lead. Nothing reaches the client without a person.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Metrics</strong></td>
+<td>On-time delivery, defects that reach the client, human review load, and lead response time.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Agent review with two models</strong></td>
+<td>Optional. AI agents review each change and, if enabled by the lead, models from two different providers are used: one implements and the other reviews, so they do not share the same blind spots.</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p><strong>Works with any agent.</strong> Each developer may use their preferred agent (Claude Code, Codex,<br>
+Cursor, Copilot, Devin, and others) inside a framework they cannot change. Control lives in GitHub<br>
+(protected branches, code owners, and required checks), not inside the agent. Agents receive the<br>
+rules in advance so they know them before starting.</p>
+<p><strong>The controls do not depend on AI.</strong> Conventional automated checks come first: tests, secret<br>
+scanning, static analysis, and dependency checks. Agent review remains optional because of cost<br>
+and client-code privacy.</p>
+<p><strong>Terms used in this document</strong></p>
+<ul>
+<li><strong>Pull request:</strong> a proposed change that is reviewed before it is merged into the project.</li>
+<li><strong>CI</strong> (continuous integration): checks that GitHub runs automatically on every pull request.</li>
+<li><strong>Gate:</strong> one of those checks; if it fails, the change does not enter the main branch.</li>
+<li><strong>Protected branch:</strong> the main version of the project, where nothing merges without passing the gates.</li>
+<li><strong>Code owners:</strong> people whose approval GitHub requires for changes to specific folders (the rules folder in <code class="notranslate">lead-flow</code>).</li>
+<li><strong>Static analysis:</strong> inspecting code for failures without executing it.</li>
+<li><strong>Stand-up:</strong> the team's short daily meeting.</li>
+<li><strong>Ceremony:</strong> scheduled agile meetings such as planning, review, and retrospective.</li>
+<li><strong>Increment:</strong> a small piece of work that functions from end to end.</li>
+</ul>
+<h2>What exists today and what does not</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">equipo-solo</code> kit for Claude Code</td>
+<td><strong>Available.</strong> Agents for specification, implementation, security, performance and design gates, and increment closure. Designed for solo developers.</td>
+</tr>
+<tr>
+<td><code class="notranslate">lead-flow</code>, phase 1 · GitHub core</td>
+<td><strong>Under construction.</strong> Interview, project policy, CI gates, risk-based approval, exceptions, per-ticket reporting, and a daily report of work merged without a person. It cannot be used yet.</td>
+</tr>
+<tr>
+<td>Phase 2 · visibility</td>
+<td>Pending. Full blocking report, quality sampling, client summary, metrics, and agent review with two models.</td>
+</tr>
+<tr>
+<td>Phase 3 · presentation</td>
+<td><strong>In progress.</strong> Public video and example are available; the adoption guide is pending.</td>
+</tr>
+<tr>
+<td>Phase 4 · GitLab</td>
+<td>Pending. The same components on GitLab.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>One limitation is worth knowing now: GitHub only enforces branch protection and code owners in<br>
+public repositories or private repositories on the Team plan or above. Without that, <code class="notranslate">lead-flow</code><br>
+will operate in warning mode—the gates run but do not block—and will state this clearly.</p>
+<h3>Try the <code class="notranslate">equipo-solo</code> kit today</h3>
+<p>You need Claude Code. Run from a terminal:</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">claude plugin marketplace add fernando-delrio/lead-flow
+claude plugin install equipo-solo@equipo-solo</pre></div>
+<p>Open a new session and use <code class="notranslate">/agents</code> to confirm that the agents appear with the <code class="notranslate">equipo-solo:</code><br>
+prefix. To adapt the kit to your project, copy <code class="notranslate">plugin/AGENTS.template.md</code> to your repository root<br>
+as <code class="notranslate">AGENTS.md</code>, and <code class="notranslate">plugin/CLAUDE.template.md</code> as <code class="notranslate">CLAUDE.md</code>. Most importantly, fill in how<br>
+your project is tested: the agents run those commands. The complete workflow, its rationale, and<br>
+its limits are documented in <a href="plugin/doc/WORKFLOW.md"><code class="notranslate">plugin/doc/WORKFLOW.md</code></a>.</p>
+<p>To see it in a small project without installing dependencies, follow the<br>
+<a href="examples/equipo-solo-node/README.md">Node example</a>. The first release notes are in<br>
+<a href="doc/releases/equipo-solo-v0.1.0.md"><code class="notranslate">Equipo Solo 0.1.0</code></a>.</p>
+<h2>Who it is for</h2>
+<p>Startups and consultancies that build with AI and deliver software to clients.</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Person</th>
+<th>What they gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lead engineer</strong></td>
+<td>Decides how the team works and reviews what matters. The daily report warns if the lead becomes the bottleneck.</td>
+</tr>
+<tr>
+<td><strong>Developers</strong></td>
+<td>Know the rules before starting, use their preferred agent, and request exceptions through a template.</td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td>Sees delivery dates, blockers, and failures using repository data (phase 2).</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>Receives a delivery summary (phase 2) and, on request, the report for each piece of work.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>Interested?</h2>
+<p>Want to try <code class="notranslate">lead-flow</code> with your team when phase 1 is ready? Watch the repository<br>
+(<strong>Watch → Custom → Releases</strong>) or <a href="https://github.com/fernando-delrio/lead-flow/issues/new?template=pilot.yml">request a pilot</a>.<br>
+To help build it, choose a <a href="https://github.com/fernando-delrio/lead-flow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22"><code class="notranslate">good first issue</code></a> and read the<br>
+<a href="CONTRIBUTING.md">contribution guide</a> and the <a href="doc/comunidad.md">community plan</a>.</p>
+<h2>Learn more</h2>
+<ul>
+<li><a href="plugin/doc/WORKFLOW.md"><code class="notranslate">plugin/doc/WORKFLOW.md</code></a>: the <code class="notranslate">equipo-solo</code> workflow, its decisions, and its sources.</li>
+<li><a href="specs/001-control-del-lead/diseno.md"><code class="notranslate">specs/001-control-del-lead/diseno.md</code></a>: the complete <code class="notranslate">lead-flow</code> design (Spanish).</li>
+<li><a href="doc/investigacion.md"><code class="notranslate">doc/investigacion.md</code></a>: verified figures and exactly what each one measures.</li>
+</ul>
+<h2>License and author</h2>
+<p>Apache License 2.0 (full text in <a href="LICENSE"><code class="notranslate">LICENSE</code></a>, attribution in <a href="NOTICE"><code class="notranslate">NOTICE</code></a>). You may<br>
+use, modify, and distribute it, including in commercial projects, provided you retain the copyright<br>
+notice. It is provided “as is”, without warranties of any kind.</p>
+<p>Author: Fernando del Río.</p></article>
+<footer><a href="https://github.com/ZiadtahaM/lead-flow">View on GitHub</a></footer>
+</main></body></html>
